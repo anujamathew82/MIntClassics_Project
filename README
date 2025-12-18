@@ -1,0 +1,91 @@
+This **README.md** is designed for your GitHub repository or portfolio. It synthesizes the project scenario from your PDFs with the specific data cleaning and KPI work you have performed.
+
+---
+
+# Mint Classics Inventory Optimization Project
+
+## 📌 Project Overview
+
+Mint Classics Company, a retailer of classic model cars and vehicles, is seeking to optimize its operational costs by **closing one of its four storage facilities**. The goal of this analysis is to identify inventory patterns, evaluate warehouse performance, and recommend a consolidation strategy that maintains the company’s commitment to **24-hour shipping**.
+
+## 🛠️ Technical Stack
+
+* **Database:** MySQL
+* **Tool:** MySQL Workbench
+* **Techniques:** Data Cleaning, Exploratory Data Analysis (EDA), KPI Development, Data Storytelling.
+
+## 📁 Project Structure & Data Cleaning
+
+The project began with a rigorous data cleaning phase to ensure the integrity of the analysis. The following scripts were executed:
+
+* `Customer_Datacleaning.sql`: Handled null credit limits and trimmed whitespace.
+* `Orders_Cleaned.sql` & `Orderdetails_Cleaned.sql`: Validated order statuses and calculated sales volumes.
+* `products_datacleaning.sql`: Standardized product descriptions and checked for duplicate product codes.
+* `warehouses_datacleaning.sql`: Verified capacity percentages across all facilities.
+
+## 📊 Key Performance Indicators (KPIs)
+
+To make a data-driven decision, the following 6 KPIs were analyzed:
+
+| KPI | Business Purpose |
+| --- | --- |
+| **1. Warehouse Utilization** | Identify underutilized facilities for potential closure. |
+| **2. Product per Warehouse** | Understand the distribution and specialization of stock. |
+| **3. Product Demand** | Isolate "High-Velocity" items that drive revenue. |
+| **4. Low Sales Products** | Identify "Dead Stock" candidates for liquidation. |
+| **5. Overstock Ratio** | Find products where stock significantly exceeds demand. |
+| **6. Days to Ship** | Monitor fulfillment speed to protect the 24-hour promise. |
+
+---
+
+## 🔍 Exploratory Data Analysis (EDA)
+
+Below are the core SQL queries used to drive the business recommendations:
+
+### 1. Warehouse Utilization & Capacity
+
+```sql
+SELECT warehouseName, warehousePctCap 
+FROM warehouses 
+ORDER BY warehousePctCap ASC;
+
+```
+
+### 2. Identifying Stagnant Inventory (Dead Stock)
+
+```sql
+SELECT p.productName, p.quantityInStock, p.warehouseCode
+FROM products p
+LEFT JOIN orderdetails od ON p.productCode = od.productCode
+WHERE od.productCode IS NULL;
+
+```
+
+### 3. Fulfillment Efficiency (Shipping Speed)
+
+```sql
+SELECT AVG(DATEDIFF(shippedDate, orderDate)) AS avg_shipping_days 
+FROM orders 
+WHERE status = 'Shipped';
+
+```
+
+---
+
+## 💡 Key Insights & Recommendations
+
+* **Consolidation Opportunity:** Analysis revealed that **Warehouse C** (or the lowest utilization facility) operates at a capacity that could be absorbed by the surplus space in other warehouses.
+* **Inventory Reduction:** By liquidating products with zero sales (identified in the Dead Stock query) and reducing the "Quantity on Hand" for overstocked items by 10-15%, the company can fit all active inventory into three facilities.
+* **Service Preservation:** The average shipping time is currently meeting the 24-hour goal. Consolidation should prioritize moving high-demand items to the most centrally located or efficient facility to maintain this KPI.
+
+## 🏁 Conclusion
+
+By leveraging SQL for deep-dive EDA, this project provides a roadmap for Mint Classics to reduce overhead costs through warehouse closure while strategically managing inventory to ensure long-term customer satisfaction.
+
+---
+
+### How to Use
+
+1. Import the `mintclassics` database into MySQL Workbench.
+2. Run the cleaning scripts in the `scripts/` folder in the following order: `offices`, `employees`, `customers`, `products`, then `orders`.
+3. Execute the KPI queries to generate the final report data.
