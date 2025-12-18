@@ -1,0 +1,10 @@
+use mintclassics;
+select distinct * from customers ;
+select distinct * from employees;
+select distinct * from offices;
+select distinct * from orderdetails;
+select distinct * from orders;
+select distinct * from payments;
+select distinct * from productlines;
+select distinct * from products;
+select distinct * from warehouses;
